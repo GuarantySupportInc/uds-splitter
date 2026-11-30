@@ -71,7 +71,7 @@ const createWindow = () => {
         } },
         { role: 'help', label: "License", click: async () => {
           const { shell } = require('electron');
-          await shell.openExternal("https://github.com/GuarantySupportInc/uds-splitter/blob/master/LICENSE")
+          await shell.openExternal("https://github.com/GuarantySupportInc/uds-splitter/blob/main/LICENSE")
         } },
         { role: 'help', label: "Manual", click: async () => {
           const { shell } = require('electron');
