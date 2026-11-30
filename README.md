@@ -36,7 +36,7 @@ solve this problem by making the split process easy while still making the new f
 | Split D Record                                 | :x:                | :x:                | :x:                |
 | Keep claims together during split              | :white_check_mark: | :white_check_mark: | :x:                |
 | Logging to file                                | :white_check_mark: | :white_check_mark: | :x:                |
-| GitHub Checks integration for /dev and /master | :white_check_mark: | :white_check_mark: | :x:                |
+| GitHub Checks integration for /dev and /main | :white_check_mark: | :white_check_mark: | :x:                |
 | Windows Code Signing Certificate               | :x:                | :x:                | :x:                |
 | Apple Code Signing Certificate                 | :x:                | :x:                | :x:                |
 | Automatic Record Type Detection                | :white_check_mark: | :white_check_mark: | :x:                |
