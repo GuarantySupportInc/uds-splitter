@@ -1,0 +1,53 @@
+schema: spec-driven
+
+context: |
+  ## Project: UDS Splitter Utility
+
+  Electron desktop app (repo-type `desktop`) that takes a UDS 2.0 text file and splits it into
+  smaller files a Guaranty Association's claim system can import. Each output file keeps valid
+  UDS HEADER and TRAILER rows, and a claim's records stay together across a split.
+  Supported record types: A, B, F, G, I. M, C and D are not implemented (see README).
+
+  ## Tech stack
+
+  - Electron (main process in `src/index.js`), packaged with Electron Forge (`forge.config.js`;
+    makers: squirrel, zip, deb, rpm, pkg; publisher: GitHub).
+  - Runtime dependencies: adm-zip (pre-1.0; ZIP I/O, which has a 2 GB limit, see ticket UDSSPLIT-1),
+    electron-log, electron-reload, electron-squirrel-startup, update-electron-app.
+  - Tests: mocha (`test/`), plus WebdriverIO end-to-end tests (`wdio.conf*.js`) that drive the packaged app.
+
+  ## Constraints
+
+  - It ships only through a release build. Merging changes nothing for users until a new release is
+    cut and published, and auto-update (update-electron-app) picks it up. The last release decision
+    (2026-11-30) was not to cut one; record whether a change needs a release.
+  - Output must stay UDS 2.0-valid: HEADER/TRAILER counts and totals are recomputed per output file.
+    A split must never separate the records of one claim.
+  - Default branch is `main` (renamed from `master` 2026-11-30). Org rulesets apply directly, and `main`
+    requires 1 approving review, so changes need a second person.
+  - No Windows code-signing certificate exists yet.
+  - Security: Snyk scans package.json. License exemptions go in `.snyk` with a written reason;
+    vulnerabilities are never ignored.
+
+  ## Testing
+
+  - `npm test` (mocha) for the split logic. `npm run wdio` for end-to-end tests on a desktop;
+    `npm run wdio-headless` under xvfb.
+  - Before any release: a real split of a large UDS file and a ZIP input, checking each output's
+    HEADER/TRAILER against the source totals.
+
+rules:
+  proposal:
+    - Keep proposals concise; always include a Non-Goals section
+    - State whether the change needs a new release build to reach users
+  design:
+    - Record each decision together with the alternatives rejected and why
+    - Record unresolved questions in design.md rather than guessing
+    - For dependency changes, say whether the package ships in the packaged app or is dev/toolchain only
+  specs:
+    - Reuse capability paths under openspec/specs/ for changes to existing behavior
+    - Each requirement MUST have at least one WHEN/THEN scenario
+    - Use SHALL/MUST for normative requirements
+  tasks:
+    - Order by dependency, with verification checkpoints (npm test, npm ls)
+    - Include a Manual test section (a real UDS split, compared with the previous output)
