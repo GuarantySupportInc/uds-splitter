@@ -5,8 +5,8 @@
 
 ## 2. Verify
 
-- [ ] 2.1 The PR checks `security/snyk`, `license/snyk` and `code/snyk` pass.
-- [ ] 2.2 `npm ci && npm test` passes.
+- [x] 2.1 The PR checks `security/snyk`, `license/snyk` and `code/snyk` pass.
+- [x] 2.2 `npm ci && npm test` passes: 75 passing on both main and this branch (node:22).
 
 ## Manual test
 
